@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome To My Heart ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(180deg,#ffd6e8,#fff5f8,#ffffff);
+position:relative;
+}
+
+/* Floating Hearts */
+
+.floating-heart{
+position:absolute;
+bottom:-100px;
+font-size:30px;
+animation:floatUp linear infinite;
+opacity:0.7;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0);
+opacity:0;
+}
+50%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+/* Intro */
+
+#intro{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:10;
+}
+
+#intro h1{
+font-size:70px;
+color:#ff2f75;
+text-shadow:0 10px 20px rgba(0,0,0,0.15);
+animation:glow 2s infinite alternate;
+text-align:center;
+}
+
+#intro p{
+margin-top:20px;
+font-size:24px;
+color:#555;
+}
+
+.open-btn{
+margin-top:40px;
+padding:16px 38px;
+border:none;
+border-radius:50px;
+background:#ff2f75;
+color:white;
+font-size:20px;
+cursor:pointer;
+transition:0.4s;
+box-shadow:0 10px 20px rgba(255,47,117,0.4);
+}
+
+.open-btn:hover{
+transform:scale(1.1);
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px #ff9dc0;
+}
+to{
+text-shadow:0 0 25px #ff2f75;
+}
+}
+
+/* Main */
+
+#main{
+display:none;
+height:100vh;
+position:relative;
+overflow:hidden;
+}
+
+/* Moon */
+
+.moon{
+position:absolute;
+width:180px;
+height:180px;
+border-radius:50%;
+background:white;
+right:70px;
+top:40px;
+box-shadow:0 0 80px rgba(255,255,255,0.8);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+color:#ff2f75;
+font-weight:600;
+text-align:center;
+padding:20px;
+animation:moonFloat 4s ease-in-out infinite;
+}
+
+@keyframes moonFloat{
+0%,100%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-15px);
+}
+}
+
+/* Memory Hearts */
+
+.memory-heart{
+position:absolute;
+font-size:90px;
+cursor:pointer;
+transition:0.5s;
+animation:heartbeat 1.5s infinite;
+filter:drop-shadow(0 10px 20px rgba(255,0,80,0.4));
+}
+
+.memory-heart:hover{
+transform:scale(1.2);
+}
+
+@keyframes heartbeat{
+0%,100%{
+transform:scale(1);
+}
+50%{
+transform:scale(1.12);
+}
+}
+
+/* Popup */
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+width:350px;
+background:white;
+padding:20px;
+border-radius:30px;
+box-shadow:0 20px 40px rgba(0,0,0,0.25);
+text-align:center;
+z-index:100;
+transition:0.5s;
+}
+
+.popup img{
+width:100%;
+height:400px;
+object-fit:cover;
+border-radius:20px;
+}
+
+.popup h2{
+margin-top:15px;
+color:#ff2f75;
+}
+
+.popup p{
+margin-top:10px;
+color:#555;
+line-height:1.5;
+}
+
+.close-btn{
+margin-top:18px;
+padding:10px 24px;
+border:none;
+background:#ff2f75;
+color:white;
+border-radius:30px;
+cursor:pointer;
+}
+
+.popup.show{
+transform:translate(-50%,-50%) scale(1);
+}
+
+/* Letter */
+
+.letter{
+position:absolute;
+bottom:30px;
+left:50%;
+transform:translateX(-50%);
+background:rgba(255,255,255,0.6);
+backdrop-filter:blur(10px);
+padding:25px;
+border-radius:25px;
+width:80%;
+max-width:850px;
+text-align:center;
+font-size:20px;
+line-height:1.8;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Big Heart */
+
+#bigHeart{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:120px;
+cursor:pointer;
+animation:bigBeat 1.2s infinite;
+z-index:20;
+}
+
+#loveMessage{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:60px;
+font-weight:700;
+color:#ff2f75;
+display:none;
+text-shadow:0 0 20px rgba(255,47,117,0.5);
+animation:fadeLove 1s ease;
+z-index:30;
+text-align:center;
+}
+
+@keyframes bigBeat{
+0%,100%{
+transform:translate(-50%,-50%) scale(1);
+}
+50%{
+transform:translate(-50%,-50%) scale(1.15);
+}
+}
+
+@keyframes fadeLove{
+from{
+opacity:0;
+transform:translate(-50%,-50%) scale(0.5);
+}
+to{
+opacity:1;
+transform:translate(-50%,-50%) scale(1);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+
+<div class="floating-heart" style="left:5%; animation-duration:10s;">❤️</div>
+<div class="floating-heart" style="left:20%; animation-duration:12s;">💖</div>
+<div class="floating-heart" style="left:35%; animation-duration:9s;">💕</div>
+<div class="floating-heart" style="left:50%; animation-duration:14s;">💗</div>
+<div class="floating-heart" style="left:70%; animation-duration:11s;">💞</div>
+<div class="floating-heart" style="left:85%; animation-duration:13s;">❤️</div>
+
+<!-- Intro -->
+
+<div id="intro">
+
+<h1>
+BABYAAAA 💐
+</h1>
+
+<p>
+Welcome To My Heart ❤️
+</p>
+
+<button class="open-btn" onclick="openWorld()">
+Open My Heart 💖
+</button>
+
+</div>
+
+<!-- Main -->
+
+<div id="main">
+
+<div class="moon">
+Love You Babyaaa❤️
+</div>
+
+<!-- Hearts -->
+
+<div class="memory-heart" style="top:18%; left:12%;" onclick="showMemory(0)">
+❤️
+</div>
+
+<div class="memory-heart" style="top:55%; left:25%;" onclick="showMemory(1)">
+💖
+</div>
+
+<div class="memory-heart" style="top:25%; left:45%;" onclick="showMemory(2)">
+💕
+</div>
+
+<div class="memory-heart" style="top:60%; left:65%;" onclick="showMemory(3)">
+💗
+</div>
+
+<div class="memory-heart" style="top:30%; left:80%;" onclick="showMemory(4)">
+💞
+</div>
+
+<div class="letter">
+BABYAAAA, every memory with you lives forever inside my heart ❤️
+<br><br>
+No matter how far I am, your love is always with me 💖
+</div>
+
+<!-- Big Heart -->
+
+<div id="bigHeart" onclick="heartPop()">
+❤️
+</div>
+
+<div id="loveMessage">
+I LOVE YOU BABYAAAA ❤️
+</div>
+
+</div>
+
+<!-- Popup -->
+
+<div class="popup" id="popup">
+
+<img id="popup-img" src="">
+
+<h2 id="popup-title"></h2>
+
+<p id="popup-text"></p>
+
+<button class="close-btn" onclick="closePopup()">
+Close 💖
+</button>
+
+</div>
+
+<script>
+
+const memories = [
+
+{
+img:'image1.jpeg',
+title:'Our Beautiful Smile ❤️',
+text:'This moment will always stay in my heart forever.'
+},
+
+{
+img:'image2.jpeg',
+title:'Best Days Together 💖',
+text:'Every second with you becomes a precious memory.'
+},
+
+{
+img:'image3.jpeg',
+title:'My Safe Place 💕',
+text:'Your love always heals everything.'
+},
+
+{
+img:'image4.jpeg',
+title:'Forever Bond 💗',
+text:'Distance can never reduce my love for you.'
+},
+
+{
+img:'image5.jpeg',
+title:'My Whole World 💞',
+text:'You are the reason behind my happiest moments.'
+}
+
+];
+
+function openWorld(){
+
+document.getElementById('intro').style.display='none';
+
+document.getElementById('main').style.display='block';
+
+}
+
+function showMemory(index){
+
+const popup=document.getElementById('popup');
+
+document.getElementById('popup-img').src=memories[index].img;
+
+document.getElementById('popup-title').innerText=memories[index].title;
+
+document.getElementById('popup-text').innerText=memories[index].text;
+
+popup.classList.add('show');
+
+}
+
+function closePopup(){
+
+document.getElementById('popup').classList.remove('show');
+
+}
+
+function heartPop(){
+
+const heart=document.getElementById('bigHeart');
+
+const msg=document.getElementById('loveMessage');
+
+heart.style.transform='translate(-50%,-50%) scale(0)';
+
+heart.style.opacity='0';
+
+setTimeout(()=>{
+
+heart.style.display='none';
+
+msg.style.display='block';
+
+},500);
+
+}
+
+</script>
+
+</body>
+</html>
